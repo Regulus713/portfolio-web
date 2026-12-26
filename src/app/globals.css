@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* phones, held upright or sideways */
+@custom-variant phone {
+  @media (width < 40rem) {
+    @slot;
+  }
+  @media (pointer: coarse) and (height < 32rem) {
+    @slot;
+  }
+}
+
+:root {
+  /* text is sized from --type-w, so the paper can grow without the fonts */
+  --type-w: min(90vw, 34rem, 66vh);
+  --letter-w: min(var(--type-w) * 1.2, 96vw);
+  --panel-h: calc(var(--type-w) * 0.45 * 1.2);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: #f4eddf;
+  --color-ink: #2a231d;
+  --color-accent: #a4471f;
+  --font-sans: var(--font-geist-sans);
+  --font-letter: var(--font-eb-garamond);
+  --animate-header-wake: header-wake 1.6s ease-out 0.3s;
+
+  @keyframes header-wake {
+    35% {
+      border-color: rgb(244 237 223 / 0.6);
+      box-shadow: 0 6px 32px rgb(244 237 223 / 0.22);
+    }
+  }
+}
+
+body {
+  background: #15120f;
+  color: var(--color-paper);
+}
+
+.paper {
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--color-ink);
+}
